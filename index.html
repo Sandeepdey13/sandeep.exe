@@ -372,7 +372,8 @@ img, svg { display: block; }
 .facts dt { color: var(--ink-3); }
 
 /* Internship photos */
-.photos { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.photos { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.entry > .photos { grid-column: 1 / -1; margin-top: 32px; }
 .photos img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--raised); }
 .photos figcaption { margin-top: 8px; font: 12px/1.5 var(--mono); color: var(--ink-3); }
 
@@ -391,7 +392,7 @@ img, svg { display: block; }
 .acad-card .claims li { grid-template-columns: 1fr; font-size: 14px; padding: 10px 0; }
 .acad-card .tags { margin-top: 16px; }
 .acad-card .tag { font-size: 12px; padding: 6px 8px; }
-.acad-foot { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.acad-foot { margin-top: auto; padding-top: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .km { margin-top: 12px; }
 .km svg { width: 100%; height: 120px; overflow: visible; }
@@ -408,6 +409,7 @@ img, svg { display: block; }
 .trig li:first-child { border-top: 0; padding-top: 0; }
 .trig b { font-weight: 500; color: var(--ink); }
 .trig .arrow { color: var(--ink-3); }
+.trig.wide li { grid-template-columns: 112px 16px 1fr; }
 .trig-note { margin-top: 10px; font: 11px/1.5 var(--mono); color: var(--ink-3); }
 
 /* Get in touch */
@@ -512,7 +514,10 @@ img, svg { display: block; }
   .project-grid { grid-template-columns: 1fr; }
   .project h3 { font-size: 24px; }
   .doc-feature, .doc-cards, .doc-card.is-wide { grid-template-columns: 1fr; }
-  .about-grid, .acad-grid, .touch, .form .row { grid-template-columns: 1fr; }
+  .about-grid, .acad-grid, .touch, .form .row { grid-template-columns: minmax(0, 1fr); }
+  .trig.wide li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .trig.wide .arrow { display: none; }
+  .trig span { overflow-wrap: anywhere; }
   .about-grid { gap: 40px; }
   .prose .lede { font-size: 21px; }
   .academic { margin-top: 48px; padding-top: 48px; }
@@ -718,20 +723,24 @@ img, svg { display: block; }
               <span><b>Internship certificate from NeGD</b><small>Ref. N-22030/2/2016-NeGD · signed by the Director (PM &amp; HR)</small></span>
               <span class="go">View PDF ↗</span>
             </a>
-            <div class="photos" role="group" aria-label="Photos from the internship">
-              <figure>
-                <img src="photos/meity-reception.jpg" alt="Sandeep standing on the steps below the Ministry of Electronics and Information Technology reception sign" width="618" height="1100" loading="lazy">
-                <figcaption>MeitY reception, New Delhi</figcaption>
-              </figure>
-              <figure>
-                <img src="photos/meity-emblem-wall.jpg" alt="Sandeep beside the Ministry of Electronics and Information Technology emblem wall" width="1100" height="1100" loading="lazy" style="object-position: 62% 50%">
-                <figcaption>At MeitY, Government of India</figcaption>
-              </figure>
-              <figure>
-                <img src="photos/office-building.jpg" alt="MeitY office building in Noida, glass and red brick with a covered entrance" width="822" height="1100" loading="lazy">
-                <figcaption>MeitY, Noida</figcaption>
-              </figure>
-            </div>
+          </div>
+          <div class="photos" role="group" aria-label="Photos from the internship">
+            <figure>
+              <img src="photos/meity-reception.jpg" alt="Sandeep standing on the steps below the Ministry of Electronics and Information Technology reception sign" width="618" height="1100" loading="lazy">
+              <figcaption>MeitY reception, New Delhi</figcaption>
+            </figure>
+            <figure>
+              <img src="photos/meity-emblem-wall.jpg" alt="Sandeep beside the Ministry of Electronics and Information Technology emblem wall" width="1100" height="1100" loading="lazy" style="object-position: 62% 50%">
+              <figcaption>At MeitY, Government of India</figcaption>
+            </figure>
+            <figure>
+              <img src="photos/office-building.jpg" alt="MeitY office building in Noida, glass and red brick with a covered entrance" width="822" height="1100" loading="lazy">
+              <figcaption>MeitY Noida campus</figcaption>
+            </figure>
+            <figure>
+              <img src="photos/meity-noida-entrance.jpg" alt="Sandeep standing outside the glass and red-brick MeitY office entrance in Noida" width="825" height="1100" loading="lazy" style="object-position: 50% 70%">
+              <figcaption>MeitY, Noida</figcaption>
+            </figure>
           </div>
         </article>
 
@@ -766,7 +775,7 @@ img, svg { display: block; }
 
   <section class="sec" id="projects" aria-labelledby="proj-title">
     <div class="wrap grid">
-      <header class="sec-head"><div class="sticky"><h2 id="proj-title">Projects</h2><p>2 at NeGD · 2 academic</p></div></header>
+      <header class="sec-head"><div class="sticky"><h2 id="proj-title">Projects</h2><p>2 at NeGD · 4 on GitHub</p></div></header>
       <div class="sec-body">
         <article class="project">
           <div class="project-head">
@@ -842,8 +851,8 @@ img, svg { display: block; }
 
         <div class="academic">
           <div class="academic-head">
-            <h3>Academic projects</h3>
-            <p>Built at SRM and published on GitHub: one machine learning study and one database-backed web app.</p>
+            <h3>Academic &amp; personal projects</h3>
+            <p>Built at SRM and on my own, all on GitHub: a machine learning study, a database-backed web app, and two React apps with live demos.</p>
           </div>
           <div class="acad-grid">
             <article class="acad-card">
@@ -898,6 +907,55 @@ img, svg { display: block; }
               <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLAlchemy</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span></div>
               <div class="acad-foot">
                 <a class="btn btn-secondary btn-sm" href="https://github.com/Sandeepdey13/Farm-Management-System" target="_blank" rel="noopener">View on GitHub ↗</a>
+              </div>
+            </article>
+
+            <article class="acad-card">
+              <figure class="acad-viz">
+                <h4>Routes and shared state</h4>
+                <ol class="trig wide">
+                  <li><b>/</b><span class="arrow">→</span><span>Category directory</span></li>
+                  <li><b>/shop/:category</b><span class="arrow">→</span><span>Products from Firestore</span></li>
+                  <li><b>/auth</b><span class="arrow">→</span><span>Email or Google sign-in</span></li>
+                  <li><b>/checkout</b><span class="arrow">→</span><span>Cart items and total</span></li>
+                </ol>
+                <p class="trig-note">User, cart, and categories live in React Context.</p>
+              </figure>
+              <p class="acad-meta">Web app · Mar 2025</p>
+              <h4 class="title">Crown Wears: E-commerce Store</h4>
+              <p class="desc">A clothing store built with React and Firebase, deployed on Netlify.</p>
+              <ul class="claims">
+                <li><span>Firebase Authentication with email/password and Google sign-in; user profiles saved to Firestore on first login.</span></li>
+                <li><span>Product catalogue stored in Firestore (seeded with a batch write) and browsable by category; the cart adds, removes, and clears items and keeps a running count and total.</span></li>
+              </ul>
+              <div class="tags"><span class="tag">React</span><span class="tag">Firebase</span><span class="tag">Firestore</span><span class="tag">React Router</span><span class="tag">styled-components</span></div>
+              <div class="acad-foot">
+                <a class="btn btn-secondary btn-sm" href="https://crownwears.netlify.app/" target="_blank" rel="noopener">Live demo ↗</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/Sandeepdey13/E-commerce-Website" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </article>
+
+            <article class="acad-card">
+              <figure class="acad-viz">
+                <h4>Pages and the API calls behind them</h4>
+                <ol class="trig wide">
+                  <li><b>/</b><span class="arrow">→</span><span>search?q={category}</span></li>
+                  <li><b>/videos/:id</b><span class="arrow">→</span><span>player + relatedToVideoId</span></li>
+                  <li><b>/channels/:id</b><span class="arrow">→</span><span>channel details + videos</span></li>
+                </ol>
+                <p class="trig-note">YouTube Data API v3 via RapidAPI, fetched with Axios.</p>
+              </figure>
+              <p class="acad-meta">Web app · Mar 2025</p>
+              <h4 class="title">StreamingTube: YouTube Clone</h4>
+              <p class="desc">A responsive YouTube-style video site built with React and Material UI, deployed on Netlify.</p>
+              <ul class="claims">
+                <li><span>Feed switches between 17 categories from a sidebar; video and channel cards link to their own pages.</span></li>
+                <li><span>Video pages play through React Player and list related videos; channel pages show the channel’s profile, subscriber count, and videos.</span></li>
+              </ul>
+              <div class="tags"><span class="tag">React</span><span class="tag">Material UI</span><span class="tag">Axios</span><span class="tag">RapidAPI</span><span class="tag">React Player</span></div>
+              <div class="acad-foot">
+                <a class="btn btn-secondary btn-sm" href="https://streamingtube.netlify.app/" target="_blank" rel="noopener">Live demo ↗</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/Sandeepdey13/Youtube_Clone" target="_blank" rel="noopener">GitHub ↗</a>
               </div>
             </article>
           </div>
