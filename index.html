@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandeep Dey · Applied AI/ML and full-stack engineer</title>
+<meta name="description" content="Computer Science graduate (2025) who contributed to 10 government projects at NeGD (MeitY) across applied AI/ML and full-stack engineering.">
+<meta property="og:title" content="Sandeep Dey · Applied AI/ML and full-stack engineer">
+<meta property="og:description" content="From a fine-tuned T5 ticket classifier to a compliance platform that audits 113 government projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandeepdey13.github.io/">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1b16'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' fill='%23f7f4ee'%3ESD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --page: #f7f4ee;
+  --card: #fdfbf7;
+  --raised: #efe9df;
+  --ink: #1f1b16;
+  --ink-2: #554c42;
+  --ink-3: #6e6559;
+  --line: rgba(31, 27, 22, 0.1);
+  --line-strong: rgba(31, 27, 22, 0.18);
+  --accent: #a8361b;
+  --accent-soft: rgba(168, 54, 27, 0.08);
+
+  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wrap: 1240px;
+  --gutter: 32px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+img, svg { display: block; }
+.nw { white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip {
+  position: absolute; left: 16px; top: -48px; z-index: 50;
+  padding: 8px 12px; background: var(--ink); color: var(--page);
+  border-radius: 8px; text-decoration: none; font-size: 14px;
+}
+.skip:focus { top: 12px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(247, 244, 238, 0.92);
+  backdrop-filter: saturate(140%) blur(8px);
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { height: 64px; display: flex; align-items: center; gap: 32px; }
+.brand { font-size: 16px; font-weight: 500; text-decoration: none; letter-spacing: 0; margin-right: auto; display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 24px; height: 24px; border-radius: 6px;
+  background: var(--ink); color: var(--page);
+  font-family: var(--serif); font-size: 13px; line-height: 24px; text-align: center;
+}
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-size: 14px; color: var(--ink-2); text-decoration: none; transition: color 150ms var(--ease); }
+.nav-links a:hover { color: var(--ink); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 20px; border-radius: 10px;
+  font: 500 15px/1 var(--sans); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+}
+.btn:active { transform: scale(0.98); }
+.btn svg { width: 16px; height: 16px; stroke-width: 1.5; }
+.btn-primary { background: var(--ink); color: var(--page); }
+.btn-primary:hover { background: #3a332b; }
+.btn-secondary { background: var(--card); color: var(--ink); border-color: var(--line-strong); }
+.btn-secondary:hover { background: var(--raised); }
+.btn-sm { height: 36px; padding: 0 14px; font-size: 14px; border-radius: 8px; }
+
+.menu { display: none; position: relative; }
+.menu summary {
+  list-style: none; cursor: pointer; height: 36px; padding: 0 14px;
+  display: inline-flex; align-items: center; border-radius: 8px;
+  border: 1px solid var(--line-strong); font-size: 14px; font-weight: 500;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] summary { background: var(--raised); }
+.menu-panel {
+  position: absolute; right: 0; top: 44px; width: 220px; padding: 8px;
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  animation: rise 200ms var(--ease);
+}
+.menu-panel a { display: block; padding: 8px 12px; border-radius: 6px; text-decoration: none; font-size: 15px; }
+.menu-panel a:hover { background: var(--raised); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 80px 0 96px; }
+.hero .grid { align-items: center; row-gap: 56px; }
+.hero-copy { grid-column: 1 / span 6; }
+.hero-visual { grid-column: 8 / span 5; }
+.hero-name { font-size: 15px; font-weight: 500; color: var(--ink); }
+.hero-role { color: var(--ink-3); font-weight: 400; }
+.hero h1 {
+  margin-top: 20px;
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(40px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -0.025em;
+  max-width: 13ch;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-sub { margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 34rem; }
+.hero-actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Audit report preview */
+.window {
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 40px rgba(60, 45, 30, 0.08);
+  overflow: hidden;
+}
+.window-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 40px; padding: 0 16px; border-bottom: 1px solid var(--line);
+  font: 12px/1 var(--mono); color: var(--ink-3); background: var(--page);
+}
+.window-bar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.window-bar b { font-weight: 500; color: var(--ink-2); }
+.window-body { padding: 20px; display: grid; gap: 20px; }
+.repo { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.repo-name { font-size: 15px; font-weight: 500; white-space: nowrap; }
+.repo-meta { font: 12px/1.4 var(--mono); color: var(--ink-3); }
+
+.branches { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 10px; }
+.branch { padding: 12px 14px; }
+.branch + .branch { border-left: 1px solid var(--line); }
+.branch-name { font: 12px/1 var(--mono); color: var(--ink-3); }
+.branch-score { margin-top: 10px; font-size: 28px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.branch-score small { font-size: 12px; color: var(--ink-3); font-weight: 400; margin-left: 2px; }
+.branch.is-key .branch-score { color: var(--accent); }
+
+.areas-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
+.areas-head span:last-child { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.area { display: grid; grid-template-columns: 1fr 96px 44px; align-items: center; gap: 12px; height: 30px; font-size: 13px; }
+.area + .area { border-top: 1px solid var(--line); }
+.bar { height: 4px; border-radius: 2px; background: var(--raised); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ink-2); border-radius: 2px; }
+.area-val { text-align: right; font: 12px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.finding {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 12px;
+  padding: 12px 14px; border-radius: 10px; background: var(--accent-soft);
+  border: 1px solid rgba(168, 54, 27, 0.16);
+}
+.finding-tag { grid-row: span 2; font: 500 11px/1 var(--mono); color: var(--accent); padding-top: 3px; }
+.finding-title { font-size: 13px; font-weight: 500; }
+.finding-meta { font: 12px/1.4 var(--mono); color: var(--ink-3); }
+
+.exports { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--ink-3); }
+.exports span:first-child { margin-right: 4px; }
+.key {
+  font: 500 11px/1 var(--mono); color: var(--ink-2);
+  padding: 4px 6px; border-radius: 4px; background: var(--page);
+  border: 1px solid var(--line-strong); box-shadow: inset 0 -1px 0 var(--line-strong);
+}
+.caption { margin-top: 12px; font-size: 12px; color: var(--ink-3); }
+
+/* ---------- Figures ledger ---------- */
+.ledger { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.ledger dl { display: grid; grid-template-columns: repeat(6, 1fr); }
+.ledger dl > div { padding: 24px 20px 24px 0; }
+.ledger dl > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.ledger dt { order: 2; font-size: 13px; line-height: 1.4; color: var(--ink-2); margin-top: 8px; }
+.ledger dd { font-family: var(--serif); font-size: 36px; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+.ledger dl > div { display: flex; flex-direction: column; }
+.ledger dd { order: 1; }
+.ledger .is-key dd { color: var(--accent); }
+
+/* ---------- Sections ---------- */
+.sec { padding: 96px 0; border-bottom: 1px solid var(--line); }
+.sec:last-of-type { border-bottom: 0; }
+.sec-head { grid-column: 1 / span 3; }
+.sec-head .sticky { position: sticky; top: 96px; }
+.sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.1; letter-spacing: -0.015em; }
+.sec-head p { margin-top: 8px; font: 12px/1.5 var(--mono); color: var(--ink-3); }
+.sec-body { grid-column: 5 / span 8; }
+
+/* Entries: experience, education */
+.entry { display: grid; grid-template-columns: 168px 1fr; column-gap: 32px; padding: 32px 0; }
+.entry:first-child { padding-top: 0; }
+.entry + .entry { border-top: 1px solid var(--line); }
+.when { font: 12px/1.6 var(--mono); color: var(--ink-3); padding-top: 4px; }
+.when b { display: block; font-weight: 500; color: var(--ink-2); }
+.entry h3 { font-size: 18px; line-height: 1.4; font-weight: 500; }
+.role { margin-top: 4px; color: var(--ink-2); }
+
+/* Ledger list: the claim on the left, its figure in the margin */
+.claims { margin-top: 20px; }
+.claims li {
+  display: grid; grid-template-columns: 1fr 120px; column-gap: 24px;
+  padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink-2);
+}
+.claims li:last-child { border-bottom: 1px solid var(--line); }
+.claims .fig { text-align: right; font: 12px/1.6 var(--mono); color: var(--ink); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.claims strong { font-weight: 500; color: var(--ink); }
+.claims a { text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color 150ms var(--ease); }
+.claims a:hover { text-decoration-color: var(--ink); }
+
+/* Skills */
+.skills { border-top: 1px solid var(--line); }
+.skill { display: grid; grid-template-columns: 168px 1fr; column-gap: 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.skill dt { font-weight: 500; font-size: 15px; padding-top: 4px; }
+.skill dd { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 13px; line-height: 1; padding: 7px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); color: var(--ink-2); }
+
+/* Projects */
+.project + .project { margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--line); }
+.project-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.project h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+.link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 13px/1 var(--mono); color: var(--ink-2); text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+.link:hover { color: var(--accent); }
+.link svg { width: 14px; height: 14px; stroke-width: 1.5; }
+.stack { margin-top: 8px; font: 12px/1.6 var(--mono); color: var(--ink-3); }
+.project-grid { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.project .claims { margin-top: 0; }
+.project .claims li { grid-template-columns: 1fr; }
+
+.panel { background: var(--card); border: 1px solid var(--line-strong); border-radius: 14px; padding: 20px; }
+.panel h4 { margin: 0; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.panel h4 + * { margin-top: 12px; }
+.panel-sec + .panel-sec { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.checklist li { display: flex; gap: 10px; align-items: center; font-size: 14px; padding: 4px 0; }
+.checklist svg { width: 16px; height: 16px; stroke: var(--accent); stroke-width: 1.5; flex: none; }
+.row-keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.workspaces { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.workspaces span { background: var(--card); padding: 10px 12px; font-size: 13px; }
+
+.metrics { display: grid; gap: 14px; }
+.metric { display: grid; grid-template-columns: 84px 1fr 64px; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-2); }
+.metric .bar { height: 6px; border-radius: 3px; }
+.metric .val { text-align: right; font: 500 14px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.metric.is-key .bar i { background: var(--accent); }
+.metric.is-key .val { color: var(--accent); }
+.scale { display: grid; grid-template-columns: 84px 1fr 64px; gap: 12px; font: 11px/1 var(--mono); color: var(--ink-3); }
+.scale span:nth-child(2) { display: flex; justify-content: space-between; }
+
+.ladder li { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; font-size: 14px; color: var(--ink-2); }
+.ladder li + li { border-top: 1px solid var(--line); }
+.ladder .step { font: 12px/1 var(--mono); color: var(--ink-3); }
+.ladder .chosen { color: var(--ink); font-weight: 500; }
+.ladder .note { font: 11px/1 var(--mono); color: var(--accent); }
+
+.route { font: 12px/1.8 var(--mono); color: var(--ink-2); }
+.route b { font-weight: 500; color: var(--ink); }
+
+/* Certifications */
+.certs { margin-top: 48px; }
+.certs h3 { font-size: 13px; font-weight: 500; color: var(--ink-3); margin-bottom: 12px; }
+.cert { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+.cert:last-child { border-bottom: 1px solid var(--line); }
+.cert b { font-weight: 500; }
+.cert p { grid-column: 1; color: var(--ink-2); font-size: 14px; }
+.cert .fig { grid-row: 1 / span 2; grid-column: 2; font: 12px/1.6 var(--mono); color: var(--ink); text-align: right; padding-top: 3px; }
+
+/* Proof: documents on file */
+.doc-img { display: block; width: 100%; height: auto; border-radius: 2px; background: #fff; box-shadow: 0 1px 2px rgba(31, 27, 22, 0.08), 0 10px 24px -14px rgba(31, 27, 22, 0.35); }
+.doc-frame { display: grid; place-items: center; background: var(--raised); border-radius: 10px; padding: 20px; }
+.doc-meta { display: grid; grid-template-columns: 96px 1fr; gap: 0 16px; font-size: 14px; }
+.doc-meta dt, .doc-meta dd { padding: 8px 0; border-top: 1px solid var(--line); }
+.doc-meta dt { color: var(--ink-3); }
+.doc-meta dd { color: var(--ink); }
+.doc-meta .mono { font: 13px/1.5 var(--mono); }
+.doc-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.doc-kicker { font: 12px/1.5 var(--mono); color: var(--accent); }
+
+.proof-inline {
+  margin-top: 20px; display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: center;
+  padding: 12px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px;
+  text-decoration: none; transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+.proof-inline:hover { border-color: var(--ink-3); background: #fff; }
+.proof-inline .doc-img { box-shadow: 0 0 0 1px var(--line); }
+.proof-inline b { display: block; font-weight: 500; font-size: 15px; }
+.proof-inline small { display: block; margin-top: 2px; font: 12px/1.5 var(--mono); color: var(--ink-3); }
+.proof-inline .go { font: 13px/1 var(--mono); color: var(--ink-2); white-space: nowrap; }
+.proof-inline:hover .go { color: var(--accent); }
+
+.doc-feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+.doc-feature h3 { margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+.doc-quote { margin: 16px 0 20px; padding-left: 16px; border-left: 2px solid var(--accent); font-family: var(--serif); font-size: 18px; line-height: 1.55; color: var(--ink-2); }
+.doc-quote cite { display: block; margin-top: 8px; font: normal 12px/1.5 var(--mono); color: var(--ink-3); }
+
+.doc-cards { margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.doc-card .doc-frame { aspect-ratio: 5 / 4; overflow: hidden; }
+.doc-card .doc-frame .doc-img { max-height: 100%; width: auto; max-width: 100%; }
+.doc-card h3 { margin: 4px 0 0; font-size: 18px; line-height: 1.4; font-weight: 500; }
+.doc-card > .doc-kicker, .doc-card.is-wide .doc-kicker { margin-top: 20px; }
+.doc-head { margin-top: 20px; display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: center; }
+.badge { width: 56px; height: 56px; object-fit: contain; }
+.doc-desc { margin: 12px 0 16px; font-size: 15px; color: var(--ink-2); }
+.doc-list { margin: -4px 0 16px; font-size: 14px; color: var(--ink-2); }
+.doc-list li { position: relative; padding: 4px 0 4px 18px; }
+.doc-list li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 6px; height: 1px; background: var(--accent); }
+.doc-card.is-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; padding-top: 32px; border-top: 1px solid var(--line); }
+.doc-card.is-wide .doc-kicker { margin-top: 0; }
+
+.hero-proof { margin-top: 24px; display: flex; align-items: center; gap: 8px; font: 12px/1.5 var(--mono); color: var(--ink-3); }
+.hero-proof svg { width: 16px; height: 16px; stroke: var(--accent); stroke-width: 1.5; flex: none; }
+.hero-proof a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: color 150ms var(--ease); }
+.hero-proof a:hover { color: var(--accent); }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }
+.prose p { font-size: 16px; line-height: 1.7; color: var(--ink-2); max-width: 40rem; }
+.prose p + p { margin-top: 16px; }
+.prose .lede { font-family: var(--serif); font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink); }
+.prose strong { font-weight: 500; color: var(--ink); }
+.sub-label { margin: 40px 0 12px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.about-side { display: grid; gap: 24px; }
+
+.lc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.lc-state { font: 12px/1.4 var(--mono); color: var(--accent); }
+.lc-total { margin-top: 12px; display: flex; align-items: baseline; gap: 10px; }
+.lc-total b { font: 400 48px/1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.lc-total span { color: var(--ink-2); font-size: 14px; }
+.lc-split { margin-top: 16px; display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; }
+.lc-split i { display: block; }
+.lc-easy { background: #8f8679; }
+.lc-med { background: var(--ink-2); }
+.lc-hard { background: var(--accent); }
+.lc-legend { margin-top: 10px; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 20px; font-size: 13px; color: var(--ink-2); }
+.lc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lc-legend i { width: 8px; height: 8px; border-radius: 2px; }
+.lc-legend b { font: 500 13px/1 var(--mono); color: var(--ink); }
+.lc-stats { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.lc-stats div { padding: 12px 12px 0 0; }
+.lc-stats div + div { padding-left: 12px; border-left: 1px solid var(--line); }
+.lc-stats dt { font-size: 12px; color: var(--ink-3); }
+.lc-stats dd { margin-top: 2px; font: 500 16px/1.3 var(--mono); font-variant-numeric: tabular-nums; }
+.panel-foot { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--ink-3); }
+
+.facts { display: grid; grid-template-columns: 84px 1fr; gap: 0 16px; font-size: 14px; }
+.facts dt, .facts dd { padding: 8px 0; border-top: 1px solid var(--line); }
+.facts dt:first-of-type, .facts dd:first-of-type { border-top: 0; padding-top: 0; }
+.facts dt { color: var(--ink-3); }
+
+/* Internship photos */
+.photos { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.photos img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--raised); }
+.photos figcaption { margin-top: 8px; font: 12px/1.5 var(--mono); color: var(--ink-3); }
+
+/* Academic projects */
+.academic { margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--line); }
+.academic-head h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+.academic-head p { margin-top: 8px; color: var(--ink-2); max-width: 40rem; }
+.acad-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.acad-card { background: var(--card); border: 1px solid var(--line-strong); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
+.acad-viz { background: var(--page); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.acad-viz h4 { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.acad-meta { margin-top: 20px; font: 12px/1.5 var(--mono); color: var(--ink-3); }
+.acad-card h4.title { margin-top: 4px; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+.acad-card .desc { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
+.acad-card .claims { margin-top: 16px; }
+.acad-card .claims li { grid-template-columns: 1fr; font-size: 14px; padding: 10px 0; }
+.acad-card .tags { margin-top: 16px; }
+.acad-card .tag { font-size: 12px; padding: 6px 8px; }
+.acad-foot { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.km { margin-top: 12px; }
+.km svg { width: 100%; height: 120px; overflow: visible; }
+.km path { fill: none; stroke-width: 1.75; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.km .axis { stroke: var(--line-strong); stroke-width: 1; }
+.km-x { display: flex; justify-content: space-between; margin-top: 6px; font: 11px/1 var(--mono); color: var(--ink-3); }
+.km-legend { margin-top: 12px; display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.km-legend li { display: grid; grid-template-columns: 16px 1fr auto; gap: 8px; align-items: center; }
+.km-legend i { height: 2px; border-radius: 1px; }
+.km-legend b { font: 500 13px/1 var(--mono); color: var(--ink); }
+
+.trig { margin-top: 12px; font: 12px/1.5 var(--mono); }
+.trig li { display: grid; grid-template-columns: 64px 16px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.trig li:first-child { border-top: 0; padding-top: 0; }
+.trig b { font-weight: 500; color: var(--ink); }
+.trig .arrow { color: var(--ink-3); }
+.trig-note { margin-top: 10px; font: 11px/1.5 var(--mono); color: var(--ink-3); }
+
+/* Get in touch */
+.touch { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+.touch-card { background: var(--card); border: 1px solid var(--line-strong); border-radius: 14px; padding: 28px; }
+.touch-card h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+.touch-card > p { margin-top: 12px; color: var(--ink-2); }
+.touch-list { margin-top: 24px; display: grid; gap: 8px; }
+.touch-list a, .touch-list span.item {
+  display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: center;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--page);
+  font-size: 14px; text-decoration: none; overflow-wrap: anywhere;
+  transition: border-color 150ms var(--ease), color 150ms var(--ease);
+}
+.touch-list a:hover { border-color: var(--ink-3); color: var(--accent); }
+.touch-list svg, .socials svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+.socials { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.socials a {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px;
+  border: 1px solid var(--line-strong); border-radius: 8px; font-size: 13px; text-decoration: none; color: var(--ink-2);
+  transition: border-color 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease);
+}
+.socials a:hover { color: var(--ink); background: var(--raised); }
+.socials svg { width: 16px; height: 16px; }
+
+.form { display: grid; gap: 16px; }
+.form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; }
+.field input, .field textarea {
+  width: 100%; box-sizing: border-box; font: 15px/1.5 var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 14px;
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.field input { height: 44px; }
+.field textarea { min-height: 148px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: var(--ink-3); }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--ink-2); box-shadow: 0 0 0 3px rgba(168, 54, 27, 0.15); }
+.form-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.form-note { font-size: 13px; color: var(--ink-3); }
+.form-status { font-size: 13px; color: var(--ink-2); }
+
+.foot { border-top: 1px solid var(--line-strong); }
+.foot .wrap { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 32px; font-size: 13px; color: var(--ink-3); flex-wrap: wrap; }
+
+/* ---------- Motion: one entrance ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.enter { animation: rise 480ms var(--ease) both; }
+.enter:nth-child(2) { animation-delay: 50ms; }
+.enter:nth-child(3) { animation-delay: 100ms; }
+.enter:nth-child(4) { animation-delay: 150ms; }
+.enter:nth-child(5) { animation-delay: 200ms; }
+.hero-visual.enter { animation-delay: 160ms; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .hero-copy { grid-column: 1 / -1; }
+  .hero-visual { grid-column: 1 / span 9; }
+  .hero h1 { max-width: 16ch; }
+  .ledger dl { grid-template-columns: repeat(3, 1fr); }
+  .ledger dl > div:nth-child(4) { padding-left: 0; border-left: 0; }
+  .ledger dl > div:nth-child(n + 4) { border-top: 1px solid var(--line); }
+  .sec-head { grid-column: 1 / -1; margin-bottom: 40px; }
+  .sec-head .sticky { position: static; }
+  .sec-body { grid-column: 1 / -1; }
+}
+@media (max-width: 1180px) {
+  .nav .wrap { gap: 24px; }
+  .nav-links { gap: 20px; }
+}
+@media (max-width: 960px) {
+  .nav-links, .nav .btn { display: none; }
+  .menu { display: block; }
+}
+@media (max-width: 760px) {
+  :root { --gutter: 20px; }
+  body { font-size: 15px; }
+  .hero { padding: 48px 0 64px; }
+  .hero .grid { row-gap: 40px; }
+  .hero-visual { grid-column: 1 / -1; }
+  .hero h1 { font-size: 40px; max-width: none; }
+  .hero-sub { font-size: 17px; }
+  .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
+  .area { grid-template-columns: 1fr 64px 40px; }
+  .window-bar > span:last-child { display: none; }
+  .ledger dl { grid-template-columns: repeat(2, 1fr); }
+  .ledger dl > div, .ledger dl > div + div { padding: 20px 16px 20px 0; border-left: 0; }
+  .ledger dl > div:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+  .ledger dl > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .ledger dd { font-size: 30px; }
+  .sec { padding: 64px 0; }
+  .sec-head { margin-bottom: 32px; }
+  .sec-head h2 { font-size: 30px; }
+  .entry, .skill { grid-template-columns: 1fr; row-gap: 8px; }
+  .entry { padding: 24px 0; }
+  .claims li { grid-template-columns: 1fr; row-gap: 4px; }
+  .claims .fig { order: -1; text-align: left; color: var(--ink-3); padding-top: 0; }
+  .claims .fig:empty { display: none; }
+  .project-grid { grid-template-columns: 1fr; }
+  .project h3 { font-size: 24px; }
+  .doc-feature, .doc-cards, .doc-card.is-wide { grid-template-columns: 1fr; }
+  .about-grid, .acad-grid, .touch, .form .row { grid-template-columns: 1fr; }
+  .about-grid { gap: 40px; }
+  .prose .lede { font-size: 21px; }
+  .academic { margin-top: 48px; padding-top: 48px; }
+  .academic-head h3 { font-size: 24px; }
+  .acad-card, .touch-card { padding: 20px; }
+  .touch-card h3 { font-size: 24px; }
+  .photos {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%;
+    overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter);
+  }
+  .photos figure { scroll-snap-align: start; }
+  .doc-feature .doc-frame { padding: 16px 40px; }
+  .doc-cards { margin-top: 48px; padding-top: 48px; gap: 48px; }
+  .doc-feature h3 { font-size: 24px; }
+  .proof-inline { grid-template-columns: 48px 1fr; }
+  .proof-inline .go { grid-column: 2; }
+  .hero-proof { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Sandeep Dey, home"><span class="brand-mark" aria-hidden="true">SD</span>Sandeep Dey</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-secondary btn-sm" href="Sandeep_Dey_Resume.pdf" download>Résumé</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Mobile">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a href="Sandeep_Dey_Resume.pdf" download>Résumé (PDF)</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap grid">
+      <div class="hero-copy">
+        <p class="hero-name enter">Sandeep Dey <span class="hero-role">· Applied AI/ML and full-stack engineer</span></p>
+        <h1 id="hero-title" class="enter">I build AI and <span class="nw">full-stack</span> systems for <em>government</em> platforms</h1>
+        <p class="hero-sub enter">Computer Science graduate (2025) who contributed to 10 government projects at NeGD (MeitY), from a fine-tuned T5 ticket classifier to a compliance platform that audits 113 government projects.</p>
+        <div class="hero-actions enter">
+          <a class="btn btn-primary" href="mailto:sdeytfg84@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email me
+          </a>
+          <a class="btn btn-secondary" href="Sandeep_Dey_Resume.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Download résumé
+          </a>
+        </div>
+        <p class="hero-proof enter"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Internship certified by NeGD, plus Microsoft SC-900, AWS ML Foundations and Cisco Packet Tracer. <a href="#credentials">See the documents</a></span></p>
+      </div>
+
+      <figure class="hero-visual enter" aria-label="Illustrative audit report from NeGD Code Auditor">
+        <div class="window">
+          <div class="window-bar">
+            <span><b>code-auditor.negd.in</b> / grants-portal</span>
+            <span>Nightly audit</span>
+          </div>
+          <div class="window-body">
+            <div class="repo">
+              <span class="repo-name">grants-portal-api</span>
+              <span class="repo-meta">3 branches · 180+ checks</span>
+            </div>
+
+            <div class="branches">
+              <div class="branch"><div class="branch-name">dev</div><div class="branch-score">74<small>/100</small></div></div>
+              <div class="branch"><div class="branch-name">uat</div><div class="branch-score">83<small>/100</small></div></div>
+              <div class="branch is-key"><div class="branch-name">main</div><div class="branch-score">91<small>/100</small></div></div>
+            </div>
+
+            <div>
+              <div class="areas-head"><span>Policy areas · main</span><span>5 of 15</span></div>
+              <div class="area"><span>Authentication</span><span class="bar"><i style="width:100%"></i></span><span class="area-val">12/12</span></div>
+              <div class="area"><span>Input validation</span><span class="bar"><i style="width:90%"></i></span><span class="area-val">18/20</span></div>
+              <div class="area"><span>Dependencies</span><span class="bar"><i style="width:78%"></i></span><span class="area-val">7/9</span></div>
+              <div class="area"><span>Secrets and config</span><span class="bar"><i style="width:100%"></i></span><span class="area-val">10/10</span></div>
+              <div class="area"><span>API format</span><span class="bar"><i style="width:94%"></i></span><span class="area-val">15/16</span></div>
+            </div>
+
+            <div class="finding">
+              <span class="finding-tag">AI check</span>
+              <span class="finding-title">Possible N+1 query in a list endpoint</span>
+              <span class="finding-meta">AWS Bedrock · Claude Sonnet 4.5</span>
+            </div>
+
+            <div class="exports"><span>Export</span><span class="key">PDF</span><span class="key">HTML</span><span class="key">MD</span><span class="key">JSON</span></div>
+          </div>
+        </div>
+        <figcaption class="caption">Illustrative report view. Branch scores count automated checks only</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Key figures">
+    <div class="wrap">
+      <dl>
+        <div><dt>Government projects contributed to at NeGD</dt><dd>10</dd></div>
+        <div class="is-key"><dt>Projects tracked by NeGD Code Auditor</dt><dd>113</dd></div>
+        <div><dt>Government clients on the platform</dt><dd>25</dd></div>
+        <div><dt>Automated checks across 15 policy areas</dt><dd>180+</dd></div>
+        <div><dt>Ticket-routing accuracy, fine-tuned T5</dt><dd>84.05%</dd></div>
+        <div><dt>CGPA, B.Tech Computer Science</dt><dd>8.2</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="about-title">
+    <div class="wrap grid">
+      <header class="sec-head"><div class="sticky"><h2 id="about-title">About</h2><p>Noida, India · SRMIST ’25</p></div></header>
+      <div class="sec-body about-grid">
+        <div class="prose">
+          <p class="lede">I’m a software engineer who builds full-stack applications and adds applied AI where it measurably helps.</p>
+          <p>I graduated in Computer Science and Engineering from SRM Institute of Science and Technology in 2025, then spent 2026 interning at the <strong>National e-Governance Division (NeGD)</strong> under the Ministry of Electronics and IT. There I contributed to 10 government projects: I helped build <strong>NeGD Code Auditor</strong>, which checks 113 projects against the division’s development standard, fine-tuned a T5 model that routes support tickets with 84.05% accuracy, and moved the UPSC CMS backend from Python to Node.js and TypeScript.</p>
+          <p>A lot of that work is the part that keeps government software dependable: single sign-on with NIC Parichay, audit trails, OWASP fixes, and functional and regression testing across MoSJE portals like E-Anudaan and Garima Greh.</p>
+          <p>Before NeGD, I built microsites and web apps with student tech clubs at SRM, and machine learning projects of my own, like a survival-analysis model for telecom churn. Outside of code I’m into gaming; I spent two years organizing events for SRM’s DSA Gaming Club.</p>
+
+          <h3 class="sub-label">What drives me</h3>
+          <p>I like software that people rely on without thinking about it: an application form that saves properly, a ticket that reaches the right team, a login that stays secure. Public platforms have to work for millions of people at once, and I want to keep building them, using AI where it improves the result and plain engineering everywhere else.</p>
+
+          <h3 class="sub-label">Interests</h3>
+          <div class="tags">
+            <span class="tag">Public-sector tech</span><span class="tag">Applied AI/ML &amp; GenAI</span><span class="tag">Full-stack engineering</span><span class="tag">Security &amp; auth</span><span class="tag">Data &amp; dashboards</span>
+          </div>
+        </div>
+
+        <div class="about-side">
+          <aside class="panel" aria-labelledby="lc-title">
+            <div class="lc-head"><h4 id="lc-title">LeetCode</h4><span class="lc-state">In progress · solving daily</span></div>
+            <p class="lc-total"><b>90</b><span>problems solved</span></p>
+            <div class="lc-split" role="img" aria-label="44 easy, 41 medium, 5 hard">
+              <i class="lc-easy" style="flex: 44"></i><i class="lc-med" style="flex: 41"></i><i class="lc-hard" style="flex: 5"></i>
+            </div>
+            <p class="lc-legend" aria-hidden="true">
+              <span><i class="lc-easy"></i>Easy <b>44</b></span><span><i class="lc-med"></i>Medium <b>41</b></span><span><i class="lc-hard"></i>Hard <b>5</b></span>
+            </p>
+            <dl class="lc-stats">
+              <div><dt>Submissions</dt><dd>107</dd></div>
+              <div><dt>Acceptance</dt><dd>92.5%</dd></div>
+              <div><dt>Beats</dt><dd>77.5%</dd></div>
+            </dl>
+            <div class="panel-foot">
+              <span>As of Dec 2026</span>
+              <a class="link" href="https://leetcode.com/u/sandeep_dey/" target="_blank" rel="noopener">leetcode.com/u/sandeep_dey ↗</a>
+            </div>
+          </aside>
+
+          <aside class="panel" aria-labelledby="open-title">
+            <h4 id="open-title">Open to work</h4>
+            <dl class="facts">
+              <dt>Roles</dt><dd>Software engineer · full-stack · applied AI/ML</dd>
+              <dt>Based in</dt><dd>Noida, Uttar Pradesh</dd>
+              <dt>Work mode</dt><dd>On-site · Hybrid · Remote</dd>
+            </dl>
+            <div class="panel-foot">
+              <span>Usually the fastest route is email</span>
+              <a class="link" href="#contact">Get in touch →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience" aria-labelledby="exp-title">
+    <div class="wrap grid">
+      <header class="sec-head"><div class="sticky"><h2 id="exp-title">Experience</h2><p>3 roles · 2021 to 2026</p></div></header>
+      <div class="sec-body">
+        <article class="entry">
+          <p class="when"><b>Jan 2026 – Sep 2026</b>Noida, India</p>
+          <div>
+            <h3>National e-Governance Division (NeGD), Ministry of Electronics &amp; IT</h3>
+            <p class="role">Winter Technical Intern – Applied AI/ML &amp; Full-Stack Engineering</p>
+            <ul class="claims">
+              <li><span>Developed <strong><a href="https://code-auditor.negd.in" rel="noopener">NeGD Code Auditor</a></strong> (code-auditor.negd.in), a platform that audits GitLab repositories against NeGD’s development standard with 180+ automated checks across 15 policy areas; it now tracks 113 projects for 25 government clients.</span><span class="fig">113 projects</span></li>
+              <li><span>Built an AI ticket-routing engine for osTicket: a fine-tuned T5 model predicts each ticket’s department and priority (84.05% accuracy) and assigns it to the least-loaded team member.</span><span class="fig">84.05%</span></li>
+              <li><span>Migrated the UPSC CMS backend from Python to Node.js/TypeScript with a senior developer (88+ commits), co-designed its Prisma/SQL schema, and built the auth, user, notification, and audit modules; shipped to UAT and production.</span><span class="fig">88+ commits</span></li>
+              <li><span>Integrated NIC Parichay single sign-on (SAML/OIDC) with email-OTP MFA, working directly with the NIC team; fixed critical OWASP Top 10 vulnerabilities and added ClamAV virus scanning on uploads.</span><span class="fig">SAML / OIDC</span></li>
+              <li><span>Created the E-Anudaan NGO login, dashboard, and multi-step application form in React and Tailwind CSS, plus ECharts KPI dashboards with drill-down views for UPSC CMS and the Garima Greh program dashboard.</span><span class="fig">3 programs</span></li>
+            </ul>
+            <a class="proof-inline" href="certificates/NeGD_Internship_Certificate_Sandeep_Dey.pdf" target="_blank" rel="noopener">
+              <img class="doc-img" src="certificates/NeGD_Internship_Certificate_Sandeep_Dey.jpg" alt="" width="777" height="1100" loading="lazy">
+              <span><b>Internship certificate from NeGD</b><small>Ref. N-22030/2/2016-NeGD · signed by the Director (PM &amp; HR)</small></span>
+              <span class="go">View PDF ↗</span>
+            </a>
+            <div class="photos" role="group" aria-label="Photos from the internship">
+              <figure>
+                <img src="photos/meity-reception.jpg" alt="Sandeep standing on the steps below the Ministry of Electronics and Information Technology reception sign" width="618" height="1100" loading="lazy">
+                <figcaption>MeitY reception, New Delhi</figcaption>
+              </figure>
+              <figure>
+                <img src="photos/meity-emblem-wall.jpg" alt="Sandeep beside the Ministry of Electronics and Information Technology emblem wall" width="1100" height="1100" loading="lazy" style="object-position: 62% 50%">
+                <figcaption>At MeitY, Government of India</figcaption>
+              </figure>
+              <figure>
+                <img src="photos/office-building.jpg" alt="Glass and red-brick office building with a covered entrance and flowering trees" width="822" height="1100" loading="lazy">
+                <figcaption>The office, 2026</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <p class="when"><b>Feb 2022 – May 2024</b>Kattankulathur, Chennai</p>
+          <div>
+            <h3>DSA Gaming Club, SRM</h3>
+            <p class="role">Event Organizing Team &amp; Technical Team Member</p>
+            <ul class="claims">
+              <li><span>Organized club fests and gaming events, managing registrations, participant queries, volunteers, logistics, sponsors, and guests.</span><span class="fig"></span></li>
+              <li><span><strong>Marketing &amp; Digital Outreach:</strong> Led microsite development for 5+ events within an 8-member team, improving registration efficiency by 30% and reducing development time by 25%; streamlined digital participant onboarding and event communication.</span><span class="fig">5+ microsites</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <p class="when"><b>Sep 2021 – Jul 2023</b>Kattankulathur, Chennai</p>
+          <div>
+            <h3>Think-Digital, SRM</h3>
+            <p class="role">Web/App Developer</p>
+            <ul class="claims">
+              <li><span>Coordinated delivery of 10+ projects, working cross-functionally with senior developers and teams to track deliverables.</span><span class="fig">10+ projects</span></li>
+              <li><span>Streamlined inquiry management with a system routing each request by department and priority to the least-loaded member.</span><span class="fig"></span></li>
+              <li><span>Drove User Acceptance Testing (UAT) and go-live for 3 features: user management, notifications, and audit trails.</span><span class="fig">3 features</span></li>
+              <li><span>Optimized a weather app and WordPress sites, cutting load time from 5s to under 2s and lifting mobile engagement by 20%.</span><span class="fig">5s → &lt;2s</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="projects" aria-labelledby="proj-title">
+    <div class="wrap grid">
+      <header class="sec-head"><div class="sticky"><h2 id="proj-title">Projects</h2><p>2 at NeGD · 2 academic</p></div></header>
+      <div class="sec-body">
+        <article class="project">
+          <div class="project-head">
+            <h3>NeGD Code Auditor</h3>
+            <a class="link" href="https://code-auditor.negd.in" rel="noopener">code-auditor.negd.in
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </div>
+          <p class="stack">React · TypeScript · FastAPI · AWS Bedrock · MinIO · Docker</p>
+          <div class="project-grid">
+            <ul class="claims">
+              <li><span>Engineered the audit engine on FastAPI with an asyncio job queue: it shallow-clones each repository and audits the dev, UAT, and main branches separately against 180+ rules (regex, AST inspection, npm audit), scoring each branch on its automated checks only.</span></li>
+              <li><span>Added 4 AI checks through AWS Bedrock (Claude Sonnet 4.5) for SQL injection, SSRF, N+1 queries, and API-format compliance that static rules miss, with PDF, HTML, Markdown, and JSON reports stored in MinIO.</span></li>
+              <li><span>Designed React dashboards for 3 workspaces (Developer, Product Manager, CEO) covering rankings, compliance trends, and developer activity; the PM workspace syncs SharePoint nightly through Microsoft Graph and classifies documents with an LLM.</span></li>
+            </ul>
+            <aside class="panel" aria-label="Code Auditor at a glance">
+              <div class="panel-sec">
+                <h4>AI checks via AWS Bedrock</h4>
+                <ul class="checklist">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>SQL injection</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>SSRF</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>N+1 queries</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>API-format compliance</li>
+                </ul>
+              </div>
+              <div class="panel-sec">
+                <h4>Workspaces</h4>
+                <div class="workspaces"><span>Developer</span><span>Product Manager</span><span>CEO</span></div>
+              </div>
+              <div class="panel-sec">
+                <h4>Reports stored in MinIO</h4>
+                <div class="row-keys"><span class="key">PDF</span><span class="key">HTML</span><span class="key">Markdown</span><span class="key">JSON</span></div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>osTicket AI Ticket Routing Engine</h3>
+            <span class="link">NeGD</span>
+          </div>
+          <p class="stack">Python · T5 · BART · Sentence-Transformers · Scikit-learn</p>
+          <div class="project-grid">
+            <ul class="claims">
+              <li><span>Benchmarked a logistic-regression baseline, BART zero-shot classification, and a fine-tuned T5 classifier for department and priority prediction; created and hand-labeled the dataset, reaching 84.70% precision and 83.11% recall on 1,066 balanced samples.</span></li>
+            </ul>
+            <aside class="panel" aria-label="Model results">
+              <div class="panel-sec">
+                <h4>Fine-tuned T5 · 1,066 balanced samples</h4>
+                <div class="metrics">
+                  <div class="metric"><span>Precision</span><span class="bar"><i style="width:84.70%"></i></span><span class="val">84.70%</span></div>
+                  <div class="metric"><span>Recall</span><span class="bar"><i style="width:83.11%"></i></span><span class="val">83.11%</span></div>
+                  <div class="metric is-key"><span>Accuracy</span><span class="bar"><i style="width:84.05%"></i></span><span class="val">84.05%</span></div>
+                  <div class="scale" aria-hidden="true"><span></span><span><span>0</span><span>50</span><span>100</span></span><span></span></div>
+                </div>
+              </div>
+              <div class="panel-sec">
+                <h4>Models benchmarked</h4>
+                <ol class="ladder">
+                  <li><span class="step">1</span><span>Logistic-regression baseline</span><span></span></li>
+                  <li><span class="step">2</span><span>BART zero-shot classification</span><span></span></li>
+                  <li><span class="step">3</span><span class="chosen">Fine-tuned T5 classifier</span><span class="note">Shipped</span></li>
+                </ol>
+              </div>
+              <div class="panel-sec">
+                <h4>Routing</h4>
+                <p class="route">ticket → <b>department</b> + <b>priority</b> → <span class="nw">least-loaded member</span></p>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <div class="academic">
+          <div class="academic-head">
+            <h3>Academic projects</h3>
+            <p>Built at SRM and published on GitHub: one machine learning study and one database-backed web app.</p>
+          </div>
+          <div class="acad-grid">
+            <article class="acad-card">
+              <figure class="acad-viz">
+                <h4>Share of customers still subscribed, by contract</h4>
+                <div class="km">
+                  <svg viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="Kaplan–Meier retention curves over 72 months of tenure: month-to-month falls to 13%, one-year to 57%, two-year stays at 94%">
+                    <line class="axis" x1="0" y1="120" x2="300" y2="120"/>
+                    <path style="stroke: var(--ink-3)" d="M0 0H104.2V0.1H137.5V0.2H179.2V0.3H191.7V0.4H200.0V0.5H204.2V0.6H208.3V0.7H216.7V0.8H220.8V0.9H225.0V1.0H229.2V1.1H233.3V1.2H237.5V1.4H241.7V1.5H245.8V1.7H254.2V2.0H266.7V2.3H270.8V2.6H275.0V3.0H279.2V3.5H283.3V3.8H287.5V4.2H291.7V5.2H295.8V6.4H300.0V7.7"/>
+                    <path style="stroke: var(--ink)" d="M0 0H8.3V0.2H20.8V0.3H29.2V0.4H33.3V0.5H37.5V0.6H45.8V0.7H50.0V1.1H54.2V1.2H58.3V1.3H70.8V1.5H75.0V1.6H79.2V1.9H87.5V2.1H91.7V2.5H95.8V2.6H104.2V3.0H116.7V3.2H125.0V3.3H129.2V3.6H133.3V3.7H137.5V4.3H141.7V4.4H145.8V4.8H150.0V4.9H154.2V5.0H158.3V5.5H162.5V6.1H166.7V6.3H170.8V6.9H175.0V7.2H179.2V7.6H183.3V7.9H187.5V8.4H191.7V9.0H195.8V9.2H200.0V10.0H204.2V10.7H208.3V10.9H212.5V11.3H216.7V11.7H220.8V13.1H225.0V14.7H229.2V15.1H233.3V16.6H237.5V16.8H241.7V18.4H245.8V19.3H250.0V20.2H254.2V20.8H258.3V22.2H262.5V23.0H266.7V23.8H270.8V25.2H275.0V27.7H279.2V31.3H283.3V34.3H287.5V37.0H291.7V42.7H300.0V51.8"/>
+                    <path style="stroke: var(--accent)" d="M0 0H4.2V11.8H8.3V15.8H12.5V19.0H16.7V21.9H20.8V24.2H25.0V25.7H29.2V27.6H33.3V29.2H37.5V31.0H41.7V32.9H45.8V34.2H50.0V35.6H54.2V37.3H58.3V38.3H62.5V40.1H66.7V41.4H70.8V42.6H75.0V43.7H79.2V44.5H83.3V45.5H87.5V46.3H91.7V47.6H95.8V48.3H100.0V49.7H104.2V50.8H108.3V51.7H112.5V52.6H116.7V53.3H120.8V54.3H125.0V55.4H129.2V56.4H133.3V57.8H137.5V58.4H141.7V59.3H145.8V60.3H150.0V61.1H154.2V62.3H158.3V63.2H162.5V64.0H166.7V65.1H170.8V66.1H175.0V67.4H179.2V68.6H183.3V69.0H187.5V69.4H191.7V70.2H195.8V71.9H200.0V72.3H204.2V73.7H208.3V74.9H212.5V75.8H216.7V76.6H220.8V77.7H225.0V78.6H229.2V79.7H233.3V80.3H237.5V81.4H241.7V82.4H245.8V83.5H250.0V84.3H254.2V85.3H258.3V85.7H262.5V86.5H270.8V88.7H275.0V92.1H279.2V92.9H283.3V95.9H287.5V100.1H291.7V101.9H300.0V104.5"/>
+                  </svg>
+                  <div class="km-x" aria-hidden="true"><span>0</span><span>36</span><span>72 months</span></div>
+                </div>
+                <ul class="km-legend" aria-hidden="true">
+                  <li><i style="background: var(--ink-3)"></i>Two-year contract<b>94%</b></li>
+                  <li><i style="background: var(--ink)"></i>One-year contract<b>57%</b></li>
+                  <li><i style="background: var(--accent)"></i>Month-to-month<b>13%</b></li>
+                </ul>
+              </figure>
+              <p class="acad-meta">Machine learning · Jan 2025</p>
+              <h4 class="title">Telecom Churn Prediction &amp; Survival Analysis</h4>
+              <p class="desc">Predicts which telecom customers will leave, when they are likely to leave, and what each one is worth. Built on the IBM Telco Customer Churn dataset of 7,043 customers.</p>
+              <ul class="claims">
+                <li><span>Kaplan–Meier curves and log-rank tests compare retention across segments; a Cox proportional-hazards model estimates each customer’s expected lifetime and lifetime value.</span></li>
+                <li><span>Random Forest tuned over four GridSearchCV rounds (1,000 trees, depth 10, 1:2 class weight): 79% accuracy and 0.66 churn recall on 1,409 held-out customers.</span></li>
+                <li><span>Explained with permutation importance, partial-dependence plots, and SHAP values.</span></li>
+              </ul>
+              <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">lifelines</span><span class="tag">SHAP</span><span class="tag">pandas</span></div>
+              <div class="acad-foot">
+                <a class="btn btn-secondary btn-sm" href="https://github.com/Sandeepdey13/-Churn-Prediction-in-Telecom-Sector" target="_blank" rel="noopener">View on GitHub ↗</a>
+              </div>
+            </article>
+
+            <article class="acad-card">
+              <figure class="acad-viz">
+                <h4>MySQL triggers on <span class="mono">register</span> → <span class="mono">trig</span> log</h4>
+                <ol class="trig">
+                  <li><b>INSERT</b><span class="arrow">→</span><span>“Farmer Inserted”</span></li>
+                  <li><b>UPDATE</b><span class="arrow">→</span><span>“FARMER UPDATED”</span></li>
+                  <li><b>DELETE</b><span class="arrow">→</span><span>“FARMER DELETED”</span></li>
+                </ol>
+                <p class="trig-note">Each row records the farmer ID, the action, and NOW().</p>
+              </figure>
+              <p class="acad-meta">Web app · Sep 2024</p>
+              <h4 class="title">Farm Management System</h4>
+              <p class="desc">A Flask web app for registering farmers, the kinds of farming they do, and the agro-products they sell.</p>
+              <ul class="claims">
+                <li><span>Sign-up and login with Flask-Login and Werkzeug password hashing; protected pages for farmer records, farming types, and agro-product listings with full create, edit, and delete.</span></li>
+                <li><span>MySQL triggers write every farmer insert, update, and delete to an audit table that the app shows on a records page.</span></li>
+              </ul>
+              <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLAlchemy</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span></div>
+              <div class="acad-foot">
+                <a class="btn btn-secondary btn-sm" href="https://github.com/Sandeepdey13/Farm-Management-System" target="_blank" rel="noopener">View on GitHub ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="credentials" aria-labelledby="cred-title">
+    <div class="wrap grid">
+      <header class="sec-head"><div class="sticky"><h2 id="cred-title">Credentials</h2><p>4 documents on file</p></div></header>
+      <div class="sec-body">
+        <article class="doc-feature">
+          <a class="doc-frame" href="certificates/NeGD_Internship_Certificate_Sandeep_Dey.pdf" target="_blank" rel="noopener" aria-label="Open the NeGD internship certificate (PDF)">
+            <img class="doc-img" src="certificates/NeGD_Internship_Certificate_Sandeep_Dey.jpg" alt="Internship certificate on NeGD letterhead, addressed To Whom It May Concern and signed by Sunil Sharma, Director (PM &amp; HR)" width="777" height="1100" loading="lazy">
+          </a>
+          <div>
+            <p class="doc-kicker">Internship certificate</p>
+            <h3>National e-Governance Division, Ministry of Electronics &amp; IT</h3>
+            <blockquote class="doc-quote">“He worked in full-Stack &amp; AI/ML development, RAG system and automated test-data and QR verification pipelines for UPSC FaceAuth, and a PDF summarisation model. He performed functional and regression testing of MoSJE portals including NOS, Inspection, E-Anudaan and Garima Greh.”<cite>From the certificate text</cite></blockquote>
+            <dl class="doc-meta">
+              <dt>Programme</dt><dd>Internship in Programme Management</dd>
+              <dt>Reference</dt><dd class="mono">N-22030/2/2016-NeGD</dd>
+              <dt>Dated</dt><dd class="num">6 Nov 2026</dd>
+              <dt>Signed by</dt><dd>Sunil Sharma, Director (PM &amp; HR)</dd>
+            </dl>
+            <div class="doc-actions">
+              <a class="btn btn-secondary btn-sm" href="certificates/NeGD_Internship_Certificate_Sandeep_Dey.pdf" target="_blank" rel="noopener">View certificate (PDF)</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="doc-cards">
+          <article class="doc-card">
+            <a class="doc-frame" href="certificates/Microsoft_SC-900_Sandeep_Dey.pdf" target="_blank" rel="noopener" aria-label="Open the Microsoft SC-900 certificate (PDF)">
+              <img class="doc-img" src="certificates/Microsoft_SC-900_Sandeep_Dey.jpg" alt="Microsoft Certified: Security, Compliance, and Identity Fundamentals certificate for Sandeep Dey" width="1100" height="777" loading="lazy">
+            </a>
+            <div class="doc-head">
+              <img class="badge" src="certificates/badge-microsoft-sc-900.png" alt="Microsoft Certified Fundamentals badge" width="56" height="56" loading="lazy">
+              <div><p class="doc-kicker">Microsoft Certified · SC-900</p><h3>Security, Compliance, and Identity Fundamentals</h3></div>
+            </div>
+            <p class="doc-desc">Microsoft exam on security, compliance and identity concepts, Microsoft Entra ID (Azure AD), and Microsoft’s security and compliance solutions. Passed with 796 against a pass mark of 700.</p>
+            <dl class="doc-meta">
+              <dt>Issued</dt><dd class="num">29 Jan 2023</dd>
+              <dt>Score</dt><dd class="num">796 / 1000 (pass mark 700)</dd>
+              <dt>Verify</dt><dd class="mono">hz59-4wLJ</dd>
+            </dl>
+            <div class="doc-actions">
+              <a class="btn btn-secondary btn-sm" href="certificates/Microsoft_SC-900_Sandeep_Dey.pdf" target="_blank" rel="noopener">View PDF</a>
+              <a class="btn btn-secondary btn-sm" href="https://verify.certiport.com" target="_blank" rel="noopener">Verify on Certiport ↗</a>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <a class="doc-frame" href="certificates/AWS_Academy_ML_Foundations_Sandeep_Dey.pdf" target="_blank" rel="noopener" aria-label="Open the AWS Academy Machine Learning Foundations certificate (PDF)">
+              <img class="doc-img" src="certificates/AWS_Academy_ML_Foundations_Sandeep_Dey.jpg" alt="AWS Academy Graduate certificate of completion for Machine Learning Foundations, issued to Sandeep Dey" width="1100" height="849" loading="lazy">
+            </a>
+            <div class="doc-head">
+              <img class="badge" src="certificates/badge-aws-ml-foundations.png" alt="AWS Academy Machine Learning Foundations badge" width="56" height="56" loading="lazy">
+              <div><p class="doc-kicker">AWS Academy Graduate</p><h3>Machine Learning Foundations</h3></div>
+            </div>
+            <p class="doc-desc">20-hour AWS Academy course on building, training, and deploying machine learning models on AWS.</p>
+            <dl class="doc-meta">
+              <dt>Issued</dt><dd class="num">29 Apr 2023</dd>
+              <dt>Course</dt><dd class="num">20 hours completed</dd>
+              <dt>Badge</dt><dd class="mono">credly.com/go/Y5btuQsB</dd>
+            </dl>
+            <div class="doc-actions">
+              <a class="btn btn-secondary btn-sm" href="certificates/AWS_Academy_ML_Foundations_Sandeep_Dey.pdf" target="_blank" rel="noopener">View PDF</a>
+              <a class="btn btn-secondary btn-sm" href="https://www.credly.com/go/Y5btuQsB" target="_blank" rel="noopener">Verify on Credly ↗</a>
+            </div>
+          </article>
+
+          <article class="doc-card is-wide">
+            <a class="doc-frame" href="certificates/Cisco_Intro_to_Packet_Tracer_Sandeep_Dey.pdf" target="_blank" rel="noopener" aria-label="Open the Cisco Introduction to Packet Tracer certificate (PDF)">
+              <img class="doc-img" src="certificates/Cisco_Intro_to_Packet_Tracer_Sandeep_Dey.jpg" alt="Cisco Networking Academy certificate of completion for Introduction to Packet Tracer, issued to Sandeep Dey" width="1100" height="849" loading="lazy">
+            </a>
+            <div>
+              <p class="doc-kicker">Cisco Networking Academy</p>
+              <h3>Introduction to Packet Tracer</h3>
+              <p class="doc-desc">Student-level credential for building and simulating networks in Cisco Packet Tracer. The certificate lists these skills:</p>
+              <ul class="doc-list">
+                <li>Use Cisco Packet Tracer</li>
+                <li>Create a simple network in Packet Tracer</li>
+                <li>Use network controllers in Packet Tracer</li>
+                <li>Use Packet Tracer with IoT devices</li>
+                <li>Create and modify a Thing in a simulated smart-home network</li>
+              </ul>
+              <dl class="doc-meta">
+                <dt>Issued</dt><dd class="num">27 Apr 2023</dd>
+                <dt>Verify</dt><dd>QR code on the certificate</dd>
+              </dl>
+              <div class="doc-actions">
+                <a class="btn btn-secondary btn-sm" href="certificates/Cisco_Intro_to_Packet_Tracer_Sandeep_Dey.pdf" target="_blank" rel="noopener">View PDF</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="skills" aria-labelledby="skills-title">
+    <div class="wrap grid">
+      <header class="sec-head"><div class="sticky"><h2 id="skills-title">Technical skills</h2><p>6 areas</p></div></header>
+      <div class="sec-body">
+        <dl class="skills">
+          <div class="skill"><dt>Languages</dt><dd><span class="tag">Python</span><span class="tag">C++</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">Bash</span></dd></div>
+          <div class="skill"><dt>AI &amp; ML</dt><dd><span class="tag">Scikit-learn</span><span class="tag">PyTorch</span><span class="tag">Anomaly Detection</span><span class="tag">Predictive Modeling</span><span class="tag">Statistical Analysis</span><span class="tag">EDA</span><span class="tag">Feature Engineering</span><span class="tag">Model Evaluation</span></dd></div>
+          <div class="skill"><dt>LLM &amp; GenAI</dt><dd><span class="tag">LLM Concepts</span><span class="tag">RAG Concepts</span><span class="tag">GenAI Integration</span></dd></div>
+          <div class="skill"><dt>Cloud &amp; Azure</dt><dd><span class="tag">Microsoft SC-900 (Security, Compliance &amp; Identity)</span><span class="tag">AWS (ML Foundations)</span><span class="tag">REST APIs</span><span class="tag">Docker</span><span class="tag">CI/CD Pipelines</span><span class="tag">Cloud-integrated Automation</span></dd></div>
+          <div class="skill"><dt>Backend &amp; Integration</dt><dd><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Flask</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Git</span></dd></div>
+          <div class="skill"><dt>Core CS</dt><dd><span class="tag">Data Structures &amp; Algorithms</span><span class="tag">OOP</span><span class="tag">Operating Systems</span><span class="tag">Computer Networks</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="education" aria-labelledby="edu-title">
+    <div class="wrap grid">
+      <header class="sec-head"><div class="sticky"><h2 id="edu-title">Education</h2><p>and achievements</p></div></header>
+      <div class="sec-body">
+        <article class="entry">
+          <p class="when"><b>2025</b>Kattankulathur, Chennai</p>
+          <div>
+            <h3>SRM Institute of Science and Technology</h3>
+            <p class="role">B.Tech, Computer Science &amp; Engineering · CGPA <span class="num">8.2/10</span></p>
+          </div>
+        </article>
+        <article class="entry">
+          <p class="when"><b>2019 – 2021</b>Siliguri, West Bengal</p>
+          <div>
+            <h3>G.D Goenka Public School</h3>
+            <p class="role">Class XII · <span class="num">82%</span></p>
+          </div>
+        </article>
+
+        <div class="certs">
+          <h3>Achievements</h3>
+          <div class="cert"><b>Smart India Hackathon (SIH) – Top 3 Finalist</b><p>College-level. Backend for a waterborne-disease early-warning platform.</p><span class="fig">Top 3</span></div>
+          <div class="cert"><b>Microsoft SC-900, AWS Academy ML Foundations, Cisco Packet Tracer</b><p>Certificates and verification details are in <a href="#credentials">Credentials</a>.</p><span class="fig">3 certs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap grid">
+      <header class="sec-head"><div class="sticky"><h2 id="contact-title">Get in touch</h2><p>Open to opportunities</p></div></header>
+      <div class="sec-body touch">
+        <div class="touch-card">
+          <h3>Let’s connect</h3>
+          <p>I’m looking for software engineering roles in full-stack development and applied AI/ML, on-site, hybrid, or remote. If you’re hiring, building something in public-sector tech, or want to talk through a problem, write to me.</p>
+          <div class="touch-list">
+            <a href="mailto:sdeytfg84@gmail.com"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>sdeytfg84@gmail.com</a>
+            <a class="num" href="tel:+917029870306"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 7029870306</a>
+            <span class="item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Noida, Uttar Pradesh, India</span>
+          </div>
+          <div class="socials">
+            <a href="https://github.com/Sandeepdey13" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+            <a href="https://www.linkedin.com/in/sandeep-dey-959565228/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+            <a href="https://leetcode.com/u/sandeep_dey/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>LeetCode</a>
+            <a href="Sandeep_Dey_Resume.pdf" download><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Résumé</a>
+          </div>
+        </div>
+
+        <form class="form" id="contact-form" action="mailto:sdeytfg84@gmail.com" method="post" enctype="text/plain">
+          <div class="row">
+            <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field"><label for="cf-subject">Subject</label><input id="cf-subject" name="subject" type="text" placeholder="Role, project, or question"></div>
+          <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" required></textarea></div>
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit">Send message</button>
+            <p class="form-note">Opens your email app with the message ready to send.</p>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Sandeep Dey</span>
+    <span>Set in Newsreader and IBM Plex</span>
+  </div>
+</footer>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  if (!f.reportValidity()) return;
+  var subject = f.subject.value.trim() || 'Hello from your portfolio';
+  var body = f.message.value.trim() + '\n\n— ' + f.name.value.trim() + ' (' + f.email.value.trim() + ')';
+  window.location.href = 'mailto:sdeytfg84@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  f.querySelector('.form-status').textContent = 'Your email app should open with the message filled in. If nothing happens, write to sdeytfg84@gmail.com.';
+});
+</script>
+</body>
+</html>
